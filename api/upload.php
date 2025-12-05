@@ -29,15 +29,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 
-    $allowedMimeTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
-    $uploadedMimeType = $file['type'];
+    // Server-side validation using magic bytes (finfo)
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $realMimeType = $finfo->file($file['tmp_name']);
     
-    if (!in_array(strtolower($uploadedMimeType), $allowedMimeTypes)) {
+    $allowedMimeTypes = [
+        'image/jpeg' => 'jpg',
+        'image/png'  => 'png',
+        'image/gif'  => 'gif',
+    ];
+    
+    if (!array_key_exists($realMimeType, $allowedMimeTypes)) {
         http_response_code(400);
         echo json_encode([
-            'error' => 'Invalid file type. Only images are allowed.',
-            'received_type' => $uploadedMimeType,
-            'allowed_types' => $allowedMimeTypes,
+            'error' => 'File type validation failed. Detected: ' . $realMimeType,
+            'allowed_types' => array_keys($allowedMimeTypes),
         ]);
         exit();
     }

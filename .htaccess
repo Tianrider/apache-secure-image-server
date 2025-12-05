@@ -11,6 +11,15 @@ Header set Access-Control-Allow-Origin "*"
 Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
 Header set Access-Control-Allow-Headers "Content-Type"
 
-# VULNERABILITY: Allow PHP execution in images directory
-# This is what makes the vulnerability exploitable
-AddHandler application/x-httpd-php .php
+# Security: Disable PHP execution globally by default
+<FilesMatch "\.php$">
+    SetHandler None
+    ForceType application/octet-stream
+</FilesMatch>
+
+# Allow PHP execution only in /api directory
+<Directory "/var/www/html/api">
+    <FilesMatch "\.php$">
+        SetHandler application/x-httpd-php
+    </FilesMatch>
+</Directory>
