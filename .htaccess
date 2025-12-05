@@ -1,0 +1,16 @@
+# Enable rewriting
+RewriteEngine On
+
+# Rewrite /users to api/users.php
+RewriteRule ^users$ api/users.php [L]
+RewriteRule ^upload$ api/upload.php [L]
+RewriteRule ^upload-with-av$ api/upload-with-av.php [L]
+
+# Allow CORS for API
+Header set Access-Control-Allow-Origin "*"
+Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+Header set Access-Control-Allow-Headers "Content-Type"
+
+# VULNERABILITY: Allow PHP execution in images directory
+# This is what makes the vulnerability exploitable
+AddHandler application/x-httpd-php .php

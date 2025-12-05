@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  insecure-upload-demo:
+    build: .
+    container_name: insecure-file-upload
+    ports:
+      - "8080:80"
+    volumes:
+      # Mount images directory for persistent storage during development
+      - ./images:/var/www/html/images
+    environment:
+      - APACHE_RUN_USER=www-data
+      - APACHE_RUN_GROUP=www-data
+    restart: unless-stopped
+    networks:
+      - demo-network
+
+networks:
+  demo-network:
+    driver: bridge

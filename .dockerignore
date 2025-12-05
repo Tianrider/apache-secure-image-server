@@ -1,0 +1,9 @@
+# Docker Ignore File
+.git
+.gitignore
+*.md
+*.sh
+!docker/start.sh
+install-clamav.sh
+create-clamav-signatures.sh
+exploit-race.sh
